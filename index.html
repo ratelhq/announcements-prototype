@@ -766,6 +766,56 @@ body{counter-reset:sc}.sc{counter-increment:sc}
 .fx.modal .m-tl>i{transform-origin:left;animation:mo-line .9s .3s var(--ease) both}
 .fx.modal .m-rq{animation:mo-flash 1s .7s ease-in-out 1}
 @media(prefers-reduced-motion:reduce){.fx.modal,.fx.modal *{animation:none!important}}
+
+/* ===== v8b: original modal compositions (inspired by the app language, not copies) ===== */
+.an.modal{border-radius:28px!important}
+.modal .m-hd{padding:24px 22px 0 26px!important}
+.modal>b{padding:18px 26px 0!important;font-size:22px!important;letter-spacing:-.025em}
+.modal>.mm{padding:8px 26px 0!important;font-size:14.5px}
+.modal>.mi{width:calc(100% - 52px)!important;margin:18px 26px 0!important;border-radius:18px!important}
+.modal>.m-lk,.modal>.m-nl,.modal>.m-stat,.modal>.m-tl,.modal>.m-rq,.modal>.m-nt{margin:18px 26px 0!important}
+.modal .mb{padding:22px 26px 26px!important}
+.modal .m-tile{background:none!important;position:relative;width:40px;height:40px;border-radius:50%!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 55%,var(--line))!important}
+.modal .m-tile::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--t) 40%,transparent);pointer-events:none}
+.modal .m-ey{font-size:10.5px;letter-spacing:.2em}
+/* Info: soft sonar ring + link row with a rule */
+.an.modal[data-t=info] .m-tile{box-shadow:inset 0 0 0 1.5px var(--ac)!important}
+.fx.modal[data-t=info] .m-tile::after{animation:mo-sonar 1.6s .3s ease-out 2}
+@keyframes mo-sonar{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 45%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.an.modal[data-t=info] .m-lk{background:none!important;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 2px}
+/* Update: release timeline (hairline rail, dots fill in order) */
+.an.modal[data-t=update] .m-tile{border-radius:12px!important;box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+.an.modal[data-t=update] .m-nl{position:relative;gap:14px;padding-left:2px}
+.an.modal[data-t=update] .m-nl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.an.modal[data-t=update] .m-nl li{position:relative;grid-template-columns:14px 1fr}
+.an.modal[data-t=update] .m-nl li svg{display:none}
+.an.modal[data-t=update] .m-nl li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ol);margin:6px 0 0 2px;box-shadow:0 0 0 4px var(--sheet);position:relative;z-index:1}
+.fx.modal[data-t=update] .m-nl li::before{animation:mo-pop .5s var(--ease) both}
+.fx.modal[data-t=update] .m-nl li:nth-child(1)::before{animation-delay:.35s}.fx.modal[data-t=update] .m-nl li:nth-child(2)::before{animation-delay:.43s}.fx.modal[data-t=update] .m-nl li:nth-child(3)::before{animation-delay:.51s}.fx.modal[data-t=update] .m-nl li:nth-child(4)::before{animation-delay:.59s}
+.fx.modal[data-t=update] .m-nl::before{transform-origin:top;animation:mo-vline .7s .3s var(--ease) both}
+@keyframes mo-vline{from{transform:scaleY(0)}to{transform:none}}
+/* Success: drawn check in a ring, big number */
+.an.modal[data-t=success] .m-tile{width:64px;height:64px;box-shadow:inset 0 0 0 1.5px var(--ol)!important}
+.an.modal[data-t=success] .m-tile .ia,.an.modal[data-t=success] .m-tile .ia svg{width:28px;height:28px}
+.fx.modal[data-t=success] .m-tile::after{animation:mo-ring 1.1s .55s ease-out 1}
+.fx.modal[data-t=success] .m-tile svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:mo-draw .7s .35s var(--ease) forwards}
+@keyframes mo-draw{to{stroke-dashoffset:0}}
+.an.modal[data-t=success] .m-stat b{font-size:44px}
+/* Maintenance: clock tile with a turning hand, track with amber ends */
+.an.modal[data-t=maint] .m-tile{border-radius:12px!important;box-shadow:inset 0 0 0 1.5px var(--am)!important}
+.fx.modal[data-t=maint] .m-tile .ia svg{animation:mo-tick 1.4s .3s var(--ease) both}
+@keyframes mo-tick{from{transform:rotate(-80deg)}to{transform:none}}
+.an.modal[data-t=maint] .m-tl{background:none;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 2px}
+/* Alert: strong monochrome, inverted callout */
+.an.modal[data-t=alert]{border:1.5px solid var(--ink)!important}
+.an.modal[data-t=alert] .m-tile{background:var(--ink)!important;border-radius:12px!important;box-shadow:none!important}
+.an.modal[data-t=alert] .m-ey{color:var(--ink)!important;font-weight:600}
+.an.modal[data-t=alert]>b{font-size:26px!important;letter-spacing:-.03em}
+.an.modal[data-t=alert] .m-rq{background:var(--ink)!important;color:var(--sheet);box-shadow:none!important;border-radius:16px;padding:14px 16px}
+.an.modal[data-t=alert] .m-rq small,.an.modal[data-t=alert] .m-rq span{color:color-mix(in srgb,var(--sheet) 70%,transparent)!important}
+.an.modal[data-t=alert] .m-rq b{color:var(--sheet)!important;font-size:17px}
+.fx.modal[data-t=alert] .m-rq{animation:mo-rq .6s .5s var(--ease) both}
+@keyframes mo-rq{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 /* scrim + sheet */
 .an.modal{max-height:none}
 #fl:has(.modal){background:rgba(0,0,0,.45)!important}
