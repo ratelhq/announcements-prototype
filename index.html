@@ -308,8 +308,7 @@ body.open .veil{opacity:1;pointer-events:auto}
 @media(min-width:1000px){
 .right{overflow:hidden;gap:0;grid-template-rows:minmax(0,var(--a,42fr)) 18px minmax(0,var(--b,58fr))}.right.snap{transition:grid-template-rows .55s var(--ease)}
 .right>.pn{min-height:0;overflow:auto}.right>.lst{overflow:hidden}.lst>*{flex:none}.lst>#list{flex:1 1 0;min-height:0}.right .cv{min-height:180px}
-.split i{width:44px;height:4px;border-radius:4px;background:var(--line);transition:background .25s,width .35s var(--ease)}
-.split:hover i,.split.on i,.split:focus-visible i{width:76px;background:var(--mut)}}
+}
 
 /* v6.6 */
 @media(max-width:999px){.right>.pn:first-child{display:none}}
@@ -400,6 +399,60 @@ body.open .veil{opacity:1;pointer-events:auto}
 .rw.r-off::before,.rw.r-ended::before{background:var(--line);width:2px;margin-left:1px}
 @keyframes meter{from{transform:scaleY(0)}}
 .gh{padding-left:30px}
+
+/* ===== v8 : calm live state, modal, button + close styles ===== */
+#list{-webkit-mask-image:none;mask-image:none;padding-bottom:0;scroll-behavior:auto}
+.right>.pn:not(.lst){min-height:auto;overflow:visible}
+@media(min-width:1000px){.right{grid-template-rows:auto minmax(260px,1fr)}}
+.right{overflow:auto}.right .cv:has(#fl .modal){min-height:380px}
+/* Broadcasts: no bars, no dots, no pulse. Live is the one inverted tile. */
+.rw::before,.rw::after{content:none!important}
+.rw{padding-left:12px}.gh{padding-left:0}
+.rw+.rw{border-top:1px solid var(--line);border-radius:0}.rw:hover,.rw[aria-current=true]{border-radius:16px}
+.st::before{display:none}.st{padding:3px 10px;font-weight:500}
+.st.s-live{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.st.s-sched{background:none;border-style:dashed;color:var(--ac);border-color:var(--ac)}
+.st.s-off,.st.s-ended{border-color:transparent;padding-left:0;color:var(--mut)}
+.rw.r-live .ri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rw.r-sched .ri{border-style:dashed;border-color:var(--ac);color:var(--ac);filter:none}
+.rw.dim{opacity:1}.rw.r-off .rb p,.rw.r-ended .rb p{opacity:.7}
+/* button styles */
+.go.b-outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.go.b-soft{background:color-mix(in srgb,var(--ink) 11%,transparent);color:var(--ink)}
+.go.b-link{background:none;color:var(--ink);padding:9px 4px;border-radius:6px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.dk .go.b-outline{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.dk .go.b-soft{background:rgba(255,255,255,.2);color:#fff}
+.dk .go.b-link{background:none;color:#fff}
+/* close styles */
+.x.c-round{border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+.x.c-squircle{border-radius:10px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.x.c-bare{background:none;opacity:.75}.x.c-bare:hover{opacity:1}
+.x.c-text{width:auto;padding:0 12px;border-radius:99px;font:500 12.5px var(--sans);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.dk .x.c-squircle,.dk .x.c-text{background:rgba(255,255,255,.16)}.dk .x.c-round{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.x.c-text::after{inset:-7px -4px}
+/* modal: centred sheet, one icon tile, one primary action */
+#fl:has(.modal){left:0;top:0;right:0;bottom:0;width:auto;max-height:none;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(3px)}
+.an.modal{flex-direction:column;align-items:center;text-align:center;gap:0;width:min(340px,100%);padding:24px 22px 18px;border-radius:26px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);max-height:100%;overflow:auto}
+.modal>.x{position:absolute;top:12px;right:12px}
+.modal .mt2{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;border:1.5px solid var(--t);color:var(--t);margin-bottom:10px;background:color-mix(in srgb,var(--t) 7%,transparent)}
+.modal .mt2 .ia{--t:inherit}.modal .ti{width:26px;height:26px}
+.modal .mk{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.modal b{font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.modal .mm{margin-top:8px;font-size:14px;line-height:1.45}
+.modal .mi{width:100%;aspect-ratio:16/7;max-height:60px;object-fit:cover;border-radius:12px;margin-top:12px}
+.modal .mb{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:14px;align-items:stretch}
+.modal .go{justify-content:center;min-height:44px;border-radius:14px}
+.modal .nt{min-height:36px;color:var(--mut);font-size:13.5px;font-weight:500}.modal .nt:hover{color:var(--ink)}
+.modal .mb:empty{display:none}
+.an.modal[data-t=alert]{background-image:none;padding-top:24px}
+.an.modal[data-t=alert] .mt2{background:color-mix(in srgb,var(--dg) 10%,transparent)}
+.an.modal[data-t=alert] .mk{color:var(--dgt)}
+.fx.modal{animation:mpop .7s var(--ease) both}
+@keyframes mpop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.lay .lt:last-child:nth-child(odd){grid-column:1/-1}
+@container (max-width:560px){.an.modal{width:100%}#fl:has(.modal){align-items:end;padding:0}.an.modal{border-bottom-left-radius:0;border-bottom-right-radius:0;padding-top:34px}.an.modal::before{content:"";position:absolute;left:50%;top:10px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--line)}}
+.sp .an.modal{width:100%;padding:22px 18px 16px;border-radius:20px}.sp .modal .mi{display:none}.sp .modal .mt2{width:44px;height:44px;border-radius:14px;margin-bottom:8px}
+.sp{max-height:46dvh}
 </style>
 </head>
 <body>
@@ -451,6 +504,7 @@ body.open .veil{opacity:1;pointer-events:auto}
         <div id="mmw"><label class="lb" style="margin-top:0">Use media as</label><div data-mk="mm"></div></div>
       </section>
       <section class="sc"><h3>Button</h3><p class="hint">Leave the link empty for a message without a button.</p>
+        <div id="bsw"><div class="lb" style="margin-top:16px">Button style</div><div data-mk="bst"></div></div>
         <div class="two"><div><label class="lb" for="cta">Label</label><input class="fld" id="cta" data-k="cta" maxlength="24" placeholder="Learn more"></div><div><label class="lb" for="link">Link</label><input class="fld" id="link" data-k="link" inputmode="url" placeholder="https://…"></div></div>
       </section>
       <section class="sc"><h3>Reach</h3><p class="hint">Who gets to see it.</p>
@@ -468,6 +522,7 @@ body.open .veil{opacity:1;pointer-events:auto}
         <div class="rg" id="rg"></div><p class="rl" id="ss"></p>
       </section>
       <section class="sc"><h3>Options</h3>
+        <div class="lb" style="margin-top:6px">Close style</div><div data-mk="cst"></div>
         <label class="sr"><span><b>Close button</b><small>Let people dismiss it</small></span><input type="checkbox" class="sw" role="switch" data-o="dismiss"></label>
         <label class="sr"><span><b>Show once</b><small>Stay hidden after someone closes it</small></span><input type="checkbox" class="sw" role="switch" data-o="once"></label>
         <label class="sr"><span><b>Pin to top</b><small>Keep it above the page header</small></span><input type="checkbox" class="sw" role="switch" data-o="pin"></label>
@@ -483,7 +538,6 @@ body.open .veil{opacity:1;pointer-events:auto}
       <div class="cv"><div class="pg"><div id="top"></div><div class="nv"><i></i><i></i><i></i><i></i></div><div id="mid"></div><div class="sk"><i></i><i></i><i></i></div></div><div id="fl"></div></div>
       <div class="opts mono" id="sm"></div>
     </section>
-    <div class="split" id="split" role="separator" aria-orientation="horizontal" aria-label="Resize preview and broadcasts" tabindex="0" title="Drag to resize · double-click to cycle"><i></i></div>
     <section class="pn lst">
 <div class="ph"><h2>Broadcasts</h2><span class="mono" id="cn"></span></div>
       <div class="dist" id="dist"></div>
@@ -518,8 +572,8 @@ const fixImg=u=>{u=(u||'').trim();let m;
  if(/dropbox\.com/.test(u))return u.replace(/([?&])dl=0/,'$1raw=1');
  return u};
 const ty=id=>TY.find(t=>t[0]==id)||TY[0];
-const LAY=[['bar','Banner','Full-width strip','<rect x="4" y="16" width="92" height="16" rx="4"/><rect x="9" y="20" width="8" height="8" rx="2"/><path d="M23 22h30M23 27h18M78 24h12"/>'],['card','Card','Floating notice','<rect x="4" y="3" width="92" height="12" rx="3" stroke-dasharray="2 3"/><rect x="48" y="19" width="48" height="26" rx="4"/><path d="M53 26h20M53 31h30M53 38h12"/>'],['cover','Cover','Full-bleed image','<rect x="4" y="3" width="92" height="42" rx="6"/><path d="m4 36 22-14 18 12 14-8 38 14"/><path d="M12 30h20M12 38h12"/>'],['ticker','Ticker','Scrolling line','<rect x="4" y="16" width="92" height="16" rx="4"/><path d="M26 16v16M33 24h24M63 24h12"/><circle cx="14" cy="24" r="3"/>']];
-const SEGS={aud:[['Everyone','Everyone','globe'],['Users','Users','user'],['Admins','Admins','shield'],['Guests','Guests','guest']],mm:[['thumb','Thumbnail'],['bg','Background']],flt:[['all','All'],['live','Live'],['sched','Scheduled'],['off','Off']],dev:[['d','Desktop','desk'],['m','Mobile','phone']]};
+const LAY=[['bar','Banner','Full-width strip','<rect x="4" y="16" width="92" height="16" rx="4"/><rect x="9" y="20" width="8" height="8" rx="2"/><path d="M23 22h30M23 27h18M78 24h12"/>'],['card','Card','Floating notice','<rect x="4" y="3" width="92" height="12" rx="3" stroke-dasharray="2 3"/><rect x="48" y="19" width="48" height="26" rx="4"/><path d="M53 26h20M53 31h30M53 38h12"/>'],['cover','Cover','Full-bleed image','<rect x="4" y="3" width="92" height="42" rx="6"/><path d="m4 36 22-14 18 12 14-8 38 14"/><path d="M12 30h20M12 38h12"/>'],['ticker','Ticker','Scrolling line','<rect x="4" y="16" width="92" height="16" rx="4"/><path d="M26 16v16M33 24h24M63 24h12"/><circle cx="14" cy="24" r="3"/>'],['modal','Modal','Centered pop-up','<rect x="4" y="3" width="92" height="42" rx="5" stroke-dasharray="2 3"/><rect x="28" y="8" width="44" height="32" rx="5"/><rect x="45" y="13" width="10" height="8" rx="2"/><path d="M38 27h24M42 32h16"/>']];
+const SEGS={bst:[['solid','Solid'],['outline','Outline'],['soft','Soft'],['link','Link']],cst:[['round','Round'],['squircle','Square'],['bare','Bare'],['text','Text']],aud:[['Everyone','Everyone','globe'],['Users','Users','user'],['Admins','Admins','shield'],['Guests','Guests','guest']],mm:[['thumb','Thumbnail'],['bg','Background']],flt:[['all','All'],['live','Live'],['sched','Scheduled'],['off','Off']],dev:[['d','Desktop','desk'],['m','Mobile','phone']]};
 const FL=Object.fromEntries(SEGS.flt),GL=[['live','Live now'],['sched','Scheduled'],['off','Inactive']],ORD={live:0,sched:1,off:2};
 const AUD={Everyone:'Everyone, including visitors who are signed out.',Users:'Signed-in users only.',Admins:'Only your admin team.',Guests:'Visitors who are not signed in.'};
 const COV={Everyone:['Guests','Users','Admins'],Users:['Users'],Admins:['Admins'],Guests:['Guests']};
@@ -530,7 +584,7 @@ const fD=x=>x.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'
 const fS=x=>new Date(x).toLocaleDateString([],{month:'short',day:'numeric'});
 const off=ms=>Math.max(0,Math.min(MAXD,Math.round((ms-dayD(0))/864e5)));
 const D=n=>+dayD(n);
-const BLANK={type:'info',head:'',msg:'',img:'',mm:'thumb',link:'',cta:'',layout:'bar',aud:'Everyone',s:null,e:null,dismiss:true,once:false,pin:false};
+const BLANK={type:'info',head:'',msg:'',img:'',mm:'thumb',link:'',cta:'',layout:'bar',btn:'solid',cls:'round',aud:'Everyone',s:null,e:null,dismiss:true,once:false,pin:false};
 let items=[
  {...BLANK,id:1,type:'update',head:'New exam available',msg:'The Web Sémantique exam has been added to the quizzes. It is now ready for you to take.',img:SAMPLE,link:'https://example.com/quizzes',cta:'Take the exam',aud:'Users',pin:true,start:null,end:null,on:true,views:412,dis:38},
  {...BLANK,id:2,type:'alert',head:'Exam deadline tomorrow',msg:'Finish your open quizzes before midnight to keep your streak.',layout:'card',img:SAMPLE,link:'https://example.com/quizzes',cta:'Open quizzes',aud:'Users',start:null,end:null,on:true,views:268,dis:41},
@@ -551,12 +605,13 @@ const sched=a=>a.s==null?'Always on':`${fS(dayD(a.s))} – ${fS(dayD(a.e))}`;
 
 function an(a){
   const t=ty(a.type),L=a.layout,h=esc(a.head||t[1]),m=esc(a.msg||'Your message appears here'),src=esc(fixImg(a.img));
-  const bg=a.img&&(L=='cover'||((L=='card'||L=='bar')&&a.mm=='bg')),th=a.img&&!bg&&(L=='bar'||L=='card');
+  const bg=a.img&&(L=='cover'||((L=='card'||L=='bar')&&a.mm=='bg')),th=a.img&&!bg&&(L=='bar'||L=='card'||L=='modal');
   const bgi=bg?`<img class="bg" src="${src}" alt="" onerror="this.remove()">`:'',thi=cls=>`<img class="${cls}" src="${src}" alt="" onerror="this.remove()">`;
-  const go=a.link?`<a class="go" href="${esc(a.link)}" target="_blank" rel="noopener"><span>${esc(a.cta||'Learn more')}</span>${ico('arr')}</a>`:'';
-  const x=a.dismiss?`<button class="x" data-act="dismiss" aria-label="Dismiss">${ico('x')}</button>`:'';
+  const go=a.link?`<a class="go b-${a.btn||'solid'}" href="${esc(a.link)}" target="_blank" rel="noopener"><span>${esc(a.cta||'Learn more')}</span>${ico('arr')}</a>`:'';
+  const cs=a.cls||'round',x=a.dismiss?`<button class="x c-${cs}" data-act="dismiss" aria-label="Dismiss">${cs=='text'?'Close':ico('x')}</button>`:'';
   const rl=`role="group" aria-label="Preview: ${t[1]}"`;/* in the app: role="alert" for Alert, role="status" for the rest */
   const k=`<span class="kk"><i class="ia">${TI[a.type]}</i><span>${t[1]}</span></span>`,dk=bg||L=='cover'?' dk':'',at=`data-t="${a.type}"`;
+  if(L=='modal')return`<div class="an modal" ${at} ${rl}>${x}<span class="mt2"><i class="ia">${TI[a.type]}</i></span><span class="mk">${t[1]}</span><b>${h}</b><span class="mm">${m}</span>${th?thi('mi'):''}<div class="mb">${go}${a.dismiss?'<button class="nt" data-act="dismiss">Not now</button>':''}</div></div>`;
   if(L=='card')return`<div class="an card${dk}" ${at} ${rl}>${bgi}<div class="ch">${k}${x}</div><b>${h}</b><span class="mm">${m}</span>${th?thi('ci'):''}${go?`<div class="cr">${go}</div>`:''}</div>`;
   if(L=='cover')return`<div class="an cover dk" ${at} ${rl}>${bgi}<div class="bd">${k}<b>${h}</b><span class="mm">${m}</span>${go}</div>${x}</div>`;
   if(L=='ticker'){const c=`<span><b>${h}</b>&nbsp; ${m}</span>`;return`<div class="an tick" ${at} ${rl}>${k}<div class="mq"><div class="mt">${c+c+c+c}</div></div>${go}${x}</div>`}
@@ -565,7 +620,7 @@ function an(a){
 function put(el,h,anim){if(el.dataset.h!==h||anim){el.innerHTML=h;el.dataset.h=h;if(anim&&el.firstElementChild)el.firstElementChild.classList.add('fx')}}
 function paint(anim){
   const v=view(),html=!v?'<p class="empty">No announcements yet.</p>':gone?`<button class="rep" data-act="replay">${ico('rp')}Replay announcement</button>`:an(v);
-  const slot=!v||gone?'#mid':v.layout=='card'?'#fl':v.pin?'#top':'#mid';
+  const slot=!v||gone?'#mid':(v.layout=='card'||v.layout=='modal')?'#fl':v.pin?'#top':'#mid';
   ['#top','#mid','#fl'].forEach(s=>put($(s),s==slot?html:'',anim));put($('#pv2'),html,anim);
   if(v){const r=v.id&&!(desk()||open)?rng(v):v;
     $('#sm').innerHTML=`<span>${ty(v.type)[1]} · ${v.aud} · ${sched(r)}</span>`+(v.dismiss?`<span>${ico('x')}Closable</span>`:'')+(v.once?`<span>${ico('once')}Shows once</span>`:'')+(v.pin&&v.layout!='card'?`<span>${ico('pin')}Pinned</span>`:'')}
@@ -607,7 +662,7 @@ function sync(){
   $$('.ttb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==d.type));
   $$('.lt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==d.layout));
   $$('#pre .chip').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s=='null'?null:+b.dataset.s)===d.s&&(b.dataset.e=='null'?null:+b.dataset.e)===d.e));
-  tab('aud',d.aud);tab('mm',d.mm);$('#tb-mm').parentElement.classList.toggle('off',d.layout=='cover'||d.layout=='ticker');
+  tab('aud',d.aud);tab('mm',d.mm);tab('bst',d.btn||'solid');tab('cst',d.cls||'round');$('#bsw').classList.toggle('off',!d.link);$('#tb-mm').parentElement.classList.toggle('off',d.layout=='cover'||d.layout=='ticker');
   $('#cnt').textContent=d.msg.length+'/200';$('#rl').innerHTML=ico('eye')+AUD[d.aud];
   $$('.sg').forEach(g=>g.classList.toggle('on',COV[d.aud].includes(g.dataset.g)));
   $$('[data-o]').forEach(i=>i.checked=!!d[i.dataset.o]);
@@ -619,7 +674,7 @@ function sync(){
    $$('.lt').forEach(b=>{const no=al&&(b.dataset.v=='cover'||b.dataset.v=='ticker');b.disabled=no;b.title=no?'Not available for alerts':'';b.setAttribute('aria-pressed',b.dataset.v==d.layout)});
    $$('[data-o=dismiss],[data-o=once]').forEach(i=>{i.disabled=al;i.checked=!!d[i.dataset.o];i.closest('.sr').classList.toggle('lock',al)});
    const sb=$$('.ttb')[TY.findIndex(t=>t[0]==d.type)];if(sb&&sb.scrollIntoView)sb.scrollIntoView({inline:'center',block:'nearest'})}
-  const key=d.layout+d.type+d.pin;if(key!=lastKey&&desk()&&(d.layout=='card'||d.layout=='cover')&&window.setSplit){const R=$('.right');if(+(R.dataset.r||.42)<.6)setSplit(.64,1)}paint(key!=lastKey);lastKey=key;
+  const key=d.layout+d.type+d.pin;paint(key!=lastKey);lastKey=key;
 }
 function media(){
   const t=$('#mth'),s=$('#mst'),my=++tok;t.classList.toggle('has',!!d.img);t.style.backgroundImage=d.img?`url("${fixImg(d.img).replace(/"/g,'%22')}")`:'';s.className='mst';
@@ -674,7 +729,7 @@ document.addEventListener('click',e=>{
   if(e.detail===0){const dy=e.target.closest&&e.target.closest('.dy');if(dy&&!dy.disabled){pick(+dy.dataset.day);return}}
   if(!e.target.closest('#tsel'))$('#tsel').classList.remove('open');
   const sb=e.target.closest('[data-sg]');
-  if(sb){const id=sb.dataset.sg,v=sb.dataset.v;tab(id,v);if(id=='aud'){d.aud=v;sync()}if(id=='mm'){d.mm=v;sync()}if(id=='flt'){filter=v;pg=1;list()}if(id=='dev')$('#main').classList.toggle('m',v=='m');return}
+  if(sb){const id=sb.dataset.sg,v=sb.dataset.v;tab(id,v);if(id=='aud'){d.aud=v;sync()}if(id=='mm'){d.mm=v;sync()}if(id=='bst'){d.btn=v;sync()}if(id=='cst'){d.cls=v;sync()}if(id=='flt'){filter=v;pg=1;list()}if(id=='dev')$('#main').classList.toggle('m',v=='m');return}
   const b=e.target.closest('[data-act]');if(!b||(e.target.closest('.ra')&&b.dataset.act=='row'&&!e.target.closest('[data-act=edit]')))return;
   const a=b.dataset.act,id=+b.dataset.id;
   if(a=='new'){openS();if(desk())$('#msg').focus()}else if(a=='close')closeS();else if(a=='edit')openS(id);
@@ -707,13 +762,6 @@ let wasDesk=desk();addEventListener('resize',()=>{const n=desk();if(n!==wasDesk)
 build();tab('flt','all');tab('dev','d');
 if(matchMedia('(prefers-color-scheme:light)').matches)document.documentElement.dataset.theme='light';
 fill();
-(()=>{const sp=$('#split'),R=$('.right'),M=[.42,.72,.24];let k=0,dr=false,lt;
-const set=(r,snap)=>{r=Math.max(.14,Math.min(.86,r));R.classList.toggle('snap',!!snap);R.style.setProperty('--a',r*100+'fr');R.style.setProperty('--b',(1-r)*100+'fr');R.dataset.r=r;clearTimeout(lt);lt=setTimeout(list,snap?600:80)};
-sp.onpointerdown=e=>{dr=true;sp.setPointerCapture(e.pointerId);sp.classList.add('on')};
-sp.onpointermove=e=>{if(!dr)return;const b=R.getBoundingClientRect();set((e.clientY-b.top-9)/(b.height-18))};
-sp.onpointerup=sp.onpointercancel=()=>{dr=false;sp.classList.remove('on')};
-sp.ondblclick=()=>{k=(k+1)%3;set(M[k],1)};window.setSplit=set;
-sp.onkeydown=e=>{const r=+(R.dataset.r||.42);if(e.key=='ArrowUp'){set(r-.05);e.preventDefault()}if(e.key=='ArrowDown'){set(r+.05);e.preventDefault()}if(e.key=='Enter'){k=(k+1)%3;set(M[k],1)}}})();
 document.fonts&&document.fonts.ready.then(()=>{sync();list()});
 
 </script>
