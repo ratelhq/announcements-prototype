@@ -228,8 +228,9 @@ body.open .veil{opacity:1;pointer-events:auto}
 .cover::before{background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.1) 75%)}
 .cover .bd{padding:24px;max-width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .cover b{font-size:23px;line-height:1.2}.cover>.x{position:absolute;top:10px;right:10px}
-.an.bar .x,.an.tick .x{top:0;right:0;bottom:0;width:46px;height:auto;border-radius:0;border-left:1px solid var(--line)}
-.an.bar:has(.x),.an.tick:has(.x){padding-right:58px}
+.an.bar .x,.an.tick .x{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+.an.bar .x:hover,.an.tick .x:hover{box-shadow:inset 0 0 0 1.5px var(--mut)}
+.an.dk.bar .x,.an.dk.tick .x{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .tick{height:46px;padding:0 6px 0 0;gap:0;border-radius:12px}
 .tick .kk{height:100%;padding:0 14px;border-right:1px solid var(--bc,var(--line))}
 .mq{flex:1;overflow:hidden;white-space:nowrap;font-size:14px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -248,8 +249,8 @@ body.open .veil{opacity:1;pointer-events:auto}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 @keyframes out{to{opacity:0;transform:translateY(-8px)}}
 @container (max-width:560px){
-.bar{flex-wrap:wrap;align-items:flex-start;padding:14px}.bar .tx{min-width:120px;padding-right:30px}.bar .tx span{white-space:normal}
-.bar .go{order:5;width:100%;justify-content:center}.bar>.x{position:absolute;top:8px;right:8px}
+.bar{flex-wrap:wrap;align-items:flex-start;padding:14px}.bar .tx{min-width:120px}.bar .tx span{white-space:normal}
+.bar .go{order:5;width:100%;justify-content:center}
 .cover{min-height:290px}.cover .bd{padding:20px}.cover .go{width:100%;justify-content:center}
 .tick .go span,.tick .kk span{display:none}.tick .kk{padding:0 12px}.tick .go{padding:8px}
 #fl{left:12px;right:12px;bottom:12px;width:auto}}
@@ -886,7 +887,7 @@ body.testing{overflow:hidden}
 .tm-stp button:hover{color:var(--ink);background:color-mix(in srgb,var(--mut) 16%,transparent)}
 .tm-stp svg{width:14px;height:14px}.tm-stp .up svg{transform:rotate(180deg)}
 
-/* ===== v14 final: modal = his suspension dialog structure ===== */
+/* ===== v15 final: modal = his suspension dialog structure ===== */
 .an.modal{width:min(380px,100%)!important;border-radius:24px!important;padding:0!important;background:var(--sheet)!important;border:1px solid var(--line)!important}
 .an.modal[data-t=alert]{border:1.5px solid var(--ink)!important}
 .modal .m-hd{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px;padding:18px 18px 0!important;margin:0!important;background:none!important;border:0!important;border-bottom:0!important;box-shadow:none!important}
@@ -939,12 +940,24 @@ body.testing{overflow:hidden}
 /* v14: frequency choice cards in his picker language */
 .fq{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0}
 .fq.lock{opacity:.45;pointer-events:none}
-.fqo{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:14px;background:var(--soft);border:1.5px solid transparent;text-align:left;transition:border-color .3s var(--ease),background .3s var(--ease)}
-.fqo .ia{width:30px;height:30px;border-radius:9px;background:var(--sheet);display:grid;place-items:center;color:var(--ink);transition:all .3s var(--ease)}
-.fqo b{font-weight:600;font-size:14px}
-.fqo small{color:var(--mut);font-size:12px;line-height:1.35}
-.fqo.sel{border-color:var(--ink)}
-.fqo.sel .ia{background:var(--ink);color:var(--bg)}
+.fqo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 8px 14px;border-radius:14px;background:var(--soft);border:1.5px solid transparent;text-align:center;position:relative;overflow:hidden;transition:background .3s var(--ease)}
+.fqo .ia{width:auto;height:auto;background:none;display:grid;place-items:center;color:var(--mut);transition:color .3s var(--ease)}
+.fqo .ia svg{width:21px;height:21px;display:block}
+.fqo b{font-weight:600;font-size:13.5px;color:var(--mut);transition:color .3s var(--ease)}
+.fqo small{display:none}
+.fqo .fd{display:none}
+.fqo::after{content:'';position:absolute;left:50%;bottom:0;width:34px;height:2.5px;border-radius:2px 2px 0 0;background:var(--ink);transform:translateX(-50%) scaleX(0);transition:transform .45s var(--ease)}
+.fqo.sel .ia{color:var(--ink)}
+.fqo.sel b{color:var(--ink)}
+.fqo.sel::after{transform:translateX(-50%) scaleX(1)}
+@media(max-width:999px){
+.fqo{flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;padding:13px 14px;text-align:left;overflow:visible}
+.fqo::after{display:none}
+.fqo b{color:var(--ink);font-size:13px}
+.fqo .ia svg{width:20px;height:20px}
+.fqo .fd{display:block;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mut);opacity:.45;margin-left:auto;flex:none;transition:all .3s var(--ease)}
+.fqo.sel .fd{background:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);opacity:1;transform:scale(1.15)}
+}
 /* v14: maintenance from-to window, minimal */
 .m-win{display:flex;align-items:center;gap:12px;padding:16px 2px 14px}
 .m-win>div{display:flex;flex-direction:column;gap:3px;flex:none}
@@ -1032,7 +1045,7 @@ body.testing{overflow:hidden}
       <section class="sc"><h3>Options</h3>
         <div class="lb" style="margin-top:6px">Close style</div><div class="pk" id="tb-cst" data-pk="cst" role="group" aria-label="Close style"></div>
         <label class="sr"><span><b>Close button</b><small>Let people dismiss it</small></span><input type="checkbox" class="sw" role="switch" data-o="dismiss"></label>
-        <div class="fq" id="fq"><input type="checkbox" class="sw" role="switch" data-o="once" hidden><button type="button" class="fqo" data-fq="0"><i class="ia"><svg><use href="#i-rp"/></svg></i><b>Every visit</b><small>Shows each time until it ends</small></button><button type="button" class="fqo" data-fq="1"><i class="ia"><svg><use href="#i-once"/></svg></i><b>Show once</b><small>Stays hidden after someone closes it</small></button></div>
+        <div class="fq" id="fq"><input type="checkbox" class="sw" role="switch" data-o="once" hidden><button type="button" class="fqo" data-fq="0"><i class="ia"><svg><use href="#i-rp"/></svg></i><b>Every visit</b><small>Shows each time until it ends</small><span class="fd"></span></button><button type="button" class="fqo" data-fq="1"><i class="ia"><svg><use href="#i-once"/></svg></i><b>Show once</b><small>Stays hidden after someone closes it</small><span class="fd"></span></button></div>
         <label class="sr"><span><b>Pin to top</b><small>Keep it above the page header</small></span><input type="checkbox" class="sw" role="switch" data-o="pin"></label>
         <div class="xt" id="xt"><div class="nrm"><button class="lnk" data-act="new">Start new</button><button class="lnk" data-act="dup">Duplicate as draft</button><button class="lnk" data-act="del" style="color:var(--dg)">Delete</button></div><div class="cf"><span>Delete this announcement?</span><button class="lnk" data-act="dno">Cancel</button><button class="dgy" data-act="dyes">Delete</button></div></div>
       </section>
