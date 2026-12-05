@@ -228,9 +228,14 @@ body.open .veil{opacity:1;pointer-events:auto}
 .cover::before{background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.1) 75%)}
 .cover .bd{padding:24px;max-width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .cover b{font-size:23px;line-height:1.2}.cover>.x{position:absolute;top:10px;right:10px}
-.an.bar .x,.an.tick .x{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
-.an.bar .x:hover,.an.tick .x:hover{box-shadow:inset 0 0 0 1.5px var(--mut)}
-.an.dk.bar .x,.an.dk.tick .x{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.an.bar .x.c-round,.an.tick .x.c-round{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+.an.bar .x.c-round:hover,.an.tick .x.c-round:hover{box-shadow:inset 0 0 0 1.5px var(--mut)}
+.an.dk.bar .x.c-round,.an.dk.tick .x.c-round{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.an.bar .x.c-corner,.an.tick .x.c-corner{position:absolute;top:0;right:0;margin:0}
+.an.bar .x.c-corner{border-radius:0 13px 0 14px}.an.tick .x.c-corner{border-radius:0 11px 0 12px}
+.an.bar:has(.x.c-corner),.an.tick:has(.x.c-corner){padding-right:56px}
+.an.bar .x.c-linex,.an.tick .x.c-linex{position:absolute;top:0;right:0;bottom:0;width:46px;height:auto;margin:0;border-radius:0;background:none;border-left:1px solid var(--bc,var(--line))}
+.an.bar:has(.x.c-linex),.an.tick:has(.x.c-linex){padding-right:58px}
 .tick{height:46px;padding:0 6px 0 0;gap:0;border-radius:12px}
 .tick .kk{height:100%;padding:0 14px;border-right:1px solid var(--bc,var(--line))}
 .mq{flex:1;overflow:hidden;white-space:nowrap;font-size:14px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -483,6 +488,9 @@ body.open .veil{opacity:1;pointer-events:auto}
 .x.c-dot{width:22px;height:22px;min-width:0;border-radius:50%;background:var(--ink);color:var(--bg)}.x.c-dot svg{width:12px;height:12px}
 .dk .x.c-dot{background:#fff;color:#000}
 .x.c-chev{background:none;color:var(--mut)}
+.x.c-linex{width:40px;border-radius:0;background:none;box-shadow:inset 1px 0 0 var(--line)}
+.dk .x.c-linex{box-shadow:inset 1px 0 0 rgba(255,255,255,.3)}
+.pcard .x.c-linex{transform:scale(.7)}
 .x.c-corner{border-radius:0 0 0 14px;background:color-mix(in srgb,var(--ink) 9%,transparent);width:40px;height:36px}
 .dk .x.c-corner{background:rgba(255,255,255,.18)}
 .x.c-esc::after,.x.c-dot::after{inset:-9px}
@@ -888,7 +896,7 @@ body.testing{overflow:hidden}
 .tm-stp button:hover{color:var(--ink);background:color-mix(in srgb,var(--mut) 16%,transparent)}
 .tm-stp svg{width:14px;height:14px}.tm-stp .up svg{transform:rotate(180deg)}
 
-/* ===== v16: modal = his suspension dialog structure; mobile ticker breathing room ===== */
+/* ===== v17: close picker applies to banner+ticker too; 9th style Line + X; close gallery ===== */
 .an.modal{width:min(380px,100%)!important;border-radius:24px!important;padding:0!important;background:var(--sheet)!important;border:1px solid var(--line)!important}
 .an.modal[data-t=alert]{border:1.5px solid var(--ink)!important}
 .modal .m-hd{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px;padding:18px 18px 0!important;margin:0!important;background:none!important;border:0!important;border-bottom:0!important;box-shadow:none!important}
@@ -1045,6 +1053,7 @@ body.testing{overflow:hidden}
       </section>
       <section class="sc"><h3>Options</h3>
         <div class="lb" style="margin-top:6px">Close style</div><div class="pk" id="tb-cst" data-pk="cst" role="group" aria-label="Close style"></div>
+        <div class="hint"><a href="gallery.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See every close style on banner, ticker and cards</a></div>
         <label class="sr"><span><b>Close button</b><small>Let people dismiss it</small></span><input type="checkbox" class="sw" role="switch" data-o="dismiss"></label>
         <div class="fq" id="fq"><input type="checkbox" class="sw" role="switch" data-o="once" hidden><button type="button" class="fqo" data-fq="0"><i class="ia"><svg><use href="#i-rp"/></svg></i><b>Every visit</b><small>Shows each time until it ends</small><span class="fd"></span></button><button type="button" class="fqo" data-fq="1"><i class="ia"><svg><use href="#i-once"/></svg></i><b>Show once</b><small>Stays hidden after someone closes it</small><span class="fd"></span></button></div>
         <label class="sr"><span><b>Pin to top</b><small>Keep it above the page header</small></span><input type="checkbox" class="sw" role="switch" data-o="pin"></label>
@@ -1100,7 +1109,7 @@ const fixImg=u=>{u=(u||'').trim();let m;
  return u};
 const ty=id=>TY.find(t=>t[0]==id)||TY[0];
 const LAY=[['bar','Banner','Full-width strip','<rect x="4" y="16" width="92" height="16" rx="4"/><rect x="9" y="20" width="8" height="8" rx="2"/><path d="M23 22h30M23 27h18M78 24h12"/>'],['card','Card','Floating notice','<rect x="4" y="3" width="92" height="12" rx="3" stroke-dasharray="2 3"/><rect x="48" y="19" width="48" height="26" rx="4"/><path d="M53 26h20M53 31h30M53 38h12"/>'],['cover','Cover','Full-bleed image','<rect x="4" y="3" width="92" height="42" rx="6"/><path d="m4 36 22-14 18 12 14-8 38 14"/><path d="M12 30h20M12 38h12"/>'],['ticker','Ticker','Scrolling line','<rect x="4" y="16" width="92" height="16" rx="4"/><path d="M26 16v16M33 24h24M63 24h12"/><circle cx="14" cy="24" r="3"/>'],['modal','Modal','Centered pop-up','<rect x="4" y="3" width="92" height="42" rx="5" stroke-dasharray="2 3"/><rect x="28" y="8" width="44" height="32" rx="5"/><rect x="45" y="13" width="10" height="8" rx="2"/><path d="M38 27h24M42 32h16"/>']];
-const SEGS={bst:[['solid','Solid'],['outline','Outline'],['soft','Soft'],['link','Underline'],['pill','Pill'],['split','Split'],['key','Keycap'],['dash','Dashed']],cst:[['round','Ring'],['squircle','Tile'],['bare','Bare'],['text','Word'],['esc','Esc key'],['corner','Corner'],['dot','Dot'],['chev','Chevron']],aud:[['Everyone','Everyone','globe'],['Users','Users','user'],['Admins','Admins','shield'],['Guests','Guests','guest']],mm:[['thumb','Thumbnail'],['bg','Background']],flt:[['all','All'],['live','Live'],['sched','Scheduled'],['off','Off']],dev:[['d','Desktop','desk'],['m','Mobile','phone']]};
+const SEGS={bst:[['solid','Solid'],['outline','Outline'],['soft','Soft'],['link','Underline'],['pill','Pill'],['split','Split'],['key','Keycap'],['dash','Dashed']],cst:[['round','Ring'],['squircle','Tile'],['bare','Bare'],['text','Word'],['esc','Esc key'],['corner','Corner'],['dot','Dot'],['chev','Chevron'],['linex','Line + X']],aud:[['Everyone','Everyone','globe'],['Users','Users','user'],['Admins','Admins','shield'],['Guests','Guests','guest']],mm:[['thumb','Thumbnail'],['bg','Background']],flt:[['all','All'],['live','Live'],['sched','Scheduled'],['off','Off']],dev:[['d','Desktop','desk'],['m','Mobile','phone']]};
 const FL=Object.fromEntries(SEGS.flt),GL=[['live','Live now'],['sched','Scheduled'],['off','Inactive']],ORD={live:0,sched:1,off:2};
 const AUD={Everyone:'Everyone, including visitors who are signed out.',Users:'Signed-in users only.',Admins:'Only your admin team.',Guests:'Visitors who are not signed in.'};
 const COV={Everyone:['Guests','Users','Admins'],Users:['Users'],Admins:['Admins'],Guests:['Guests']};
