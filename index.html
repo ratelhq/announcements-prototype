@@ -209,7 +209,7 @@ body.open .veil{opacity:1;pointer-events:auto}
 .kk{display:inline-flex;gap:7px;align-items:center;font-size:12.5px;font-weight:600;color:var(--t)}
 .tx{flex:1;min-width:0;line-height:1.3}.tx b,.an b{display:block;font-weight:600;font-size:14.5px}
 .tx span,.mm{font-size:13.5px;color:var(--mut);display:block}.tx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bx{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--t);flex:none}
+.bx{width:36px;height:36px;border:0;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--t);flex:none}
 .th{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
 .go{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;flex:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 13px 9px 15px;font:600 13px var(--sans);text-decoration:none}
 .go svg{width:15px;height:15px;transition:transform .4s var(--ease)}.go:hover svg{transform:translateX(3px)}
@@ -228,6 +228,8 @@ body.open .veil{opacity:1;pointer-events:auto}
 .cover::before{background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.1) 75%)}
 .cover .bd{padding:24px;max-width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .cover b{font-size:23px;line-height:1.2}.cover>.x{position:absolute;top:10px;right:10px}
+.an.bar .x,.an.tick .x{top:0;right:0;bottom:0;width:46px;height:auto;border-radius:0;border-left:1px solid var(--line)}
+.an.bar:has(.x),.an.tick:has(.x){padding-right:58px}
 .tick{height:46px;padding:0 6px 0 0;gap:0;border-radius:12px}
 .tick .kk{height:100%;padding:0 14px;border-right:1px solid var(--bc,var(--line))}
 .mq{flex:1;overflow:hidden;white-space:nowrap;font-size:14px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -495,11 +497,11 @@ body.open .veil{opacity:1;pointer-events:auto}
 .m-cls svg{width:15px;height:15px}
 .modal>.m-in{margin:12px 20px 0;font-size:13.5px;color:var(--mut);line-height:1.5}
 .m-cf{background:var(--soft);border-radius:18px;padding:18px;margin:14px 20px 0}
-.m-cf .m-lk,.m-cf .m-stat,.m-cf .m-tl,.m-cf .m-rq,.m-cf .m-nl{margin:0}
+.m-cf .m-lk,.m-cf .m-stat,.m-cf .m-tl,.m-cf .m-rq,.m-cf .m-nl,.m-cf .m-win{margin:0}
 .modal>b{display:block;padding:0 20px;font-size:20px;line-height:1.2;letter-spacing:-.02em}
 .modal>.mm{display:block;padding:6px 20px 0;font-size:14px;line-height:1.5;color:var(--mut)}
 .modal>.mi{display:block;width:calc(100% - 40px);margin:14px 20px 0;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
-.m-lk,.m-stat,.m-tl,.m-rq,.m-nl{margin:0}
+.m-lk,.m-stat,.m-tl,.m-rq,.m-nl,.m-win{margin:0}
 .m-lk{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
 .m-lk>i{display:grid;place-items:center;color:var(--mut)}.m-lk svg,.m-nt svg,.m-nl svg{width:16px;height:16px}
 .m-lk span{display:flex;flex-direction:column;min-width:0;flex:1}.m-lk b{font-size:13.5px;font-weight:500}.m-lk small{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -884,7 +886,7 @@ body.testing{overflow:hidden}
 .tm-stp button:hover{color:var(--ink);background:color-mix(in srgb,var(--mut) 16%,transparent)}
 .tm-stp svg{width:14px;height:14px}.tm-stp .up svg{transform:rotate(180deg)}
 
-/* ===== v13.1 final: modal = his suspension dialog structure ===== */
+/* ===== v14 final: modal = his suspension dialog structure ===== */
 .an.modal{width:min(380px,100%)!important;border-radius:24px!important;padding:0!important;background:var(--sheet)!important;border:1px solid var(--line)!important}
 .an.modal[data-t=alert]{border:1.5px solid var(--ink)!important}
 .modal .m-hd{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px;padding:18px 18px 0!important;margin:0!important;background:none!important;border:0!important;border-bottom:0!important;box-shadow:none!important}
@@ -934,6 +936,26 @@ body.testing{overflow:hidden}
 .an.modal[data-t=alert] .m-cf .m-rq span{color:color-mix(in srgb,var(--sheet) 75%,transparent)!important}
 .an.modal[data-t=alert] .m-cf .m-rq{padding:14px 16px!important}
 .an.modal[data-t=alert] .m-cf .m-rq small{color:color-mix(in srgb,var(--sheet) 62%,transparent)!important}
+/* v14: frequency choice cards in his picker language */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0}
+.fq.lock{opacity:.45;pointer-events:none}
+.fqo{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:14px;background:var(--soft);border:1.5px solid transparent;text-align:left;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.fqo .ia{width:30px;height:30px;border-radius:9px;background:var(--sheet);display:grid;place-items:center;color:var(--ink);transition:all .3s var(--ease)}
+.fqo b{font-weight:600;font-size:14px}
+.fqo small{color:var(--mut);font-size:12px;line-height:1.35}
+.fqo.sel{border-color:var(--ink)}
+.fqo.sel .ia{background:var(--ink);color:var(--bg)}
+/* v14: maintenance from-to window, minimal */
+.m-win{display:flex;align-items:center;gap:12px;padding:16px 2px 14px}
+.m-win>div{display:flex;flex-direction:column;gap:3px;flex:none}
+.m-win span{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.m-win b{font-family:var(--mono);font-size:23px;font-weight:500;letter-spacing:-.03em}
+.m-win>div:last-child{text-align:right}
+.m-wln{flex:1;height:2px;min-width:22px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.m-wln::after{content:"";position:absolute;inset:0;background:var(--ink);border-radius:2px;animation:mo-line 1.1s .45s var(--ease) both}
+@media (max-width:480px){.m-win{gap:10px}.m-win b{font-size:20px}.m-wln{min-width:16px}}
+/* v14: banner icon entrance pop (matches the modal tile) */
+.fx .bx{animation:mo-pop .55s .2s var(--ease) both}
 </style>
 </head>
 <body>
@@ -1010,7 +1032,7 @@ body.testing{overflow:hidden}
       <section class="sc"><h3>Options</h3>
         <div class="lb" style="margin-top:6px">Close style</div><div class="pk" id="tb-cst" data-pk="cst" role="group" aria-label="Close style"></div>
         <label class="sr"><span><b>Close button</b><small>Let people dismiss it</small></span><input type="checkbox" class="sw" role="switch" data-o="dismiss"></label>
-        <label class="sr"><span><b>Show once</b><small>Stay hidden after someone closes it</small></span><input type="checkbox" class="sw" role="switch" data-o="once"></label>
+        <div class="fq" id="fq"><input type="checkbox" class="sw" role="switch" data-o="once" hidden><button type="button" class="fqo" data-fq="0"><i class="ia"><svg><use href="#i-rp"/></svg></i><b>Every visit</b><small>Shows each time until it ends</small></button><button type="button" class="fqo" data-fq="1"><i class="ia"><svg><use href="#i-once"/></svg></i><b>Show once</b><small>Stays hidden after someone closes it</small></button></div>
         <label class="sr"><span><b>Pin to top</b><small>Keep it above the page header</small></span><input type="checkbox" class="sw" role="switch" data-o="pin"></label>
         <div class="xt" id="xt"><div class="nrm"><button class="lnk" data-act="new">Start new</button><button class="lnk" data-act="dup">Duplicate as draft</button><button class="lnk" data-act="del" style="color:var(--dg)">Delete</button></div><div class="cf"><span>Delete this announcement?</span><button class="lnk" data-act="dno">Cancel</button><button class="dgy" data-act="dyes">Delete</button></div></div>
       </section>
@@ -1106,8 +1128,8 @@ function an(a){
   if(L=='modal'){const T=a.type,lines=(a.notes||'').split('\n').map(z=>z.trim()).filter(Boolean),nl=lines.length?lines:['Faster quiz loading','New badges page','Dark mode fixes'];let body='';
     const sub=T=='update'?`${t[1]} · ${esc(a.f1||'v2.4')}`:t[1];
     if(T=='update'){body=`<ul class="m-nl">${nl.slice(0,4).map(z=>`<li>${ico('check')}<span>${esc(z)}</span></li>`).join('')}</ul>`}
-    else if(T=='success'){body=`<div class="m-stat"><b>${esc(a.f1||'12')}</b><span>${esc(a.f2||'badges unlocked')}</span><i class="m-seg"><u></u><u></u><u></u><u></u><u></u></i></div>`}
-    else if(T=='maint'){body=`<div class="m-tl"><div><small>Starts</small><b>${esc(a.f1||'Sat 02:00')}</b></div><i></i><div><small>Ends</small><b>${esc(a.f2||'Sat 03:00')}</b></div></div>`}
+    else if(T=='success'){body=''}
+    else if(T=='maint'){body=`<div class="m-win"><div><span>From</span><b>${esc(a.f1||'5:00 PM')}</b></div><i class="m-wln"></i><div><span>To</span><b>${esc(a.f2||'6:00 AM')}</b></div></div>`}
     else if(T=='alert'){body=`<div class="m-rq"><small>Action needed</small><b>${esc(a.f1||'Before midnight')}</b><span>${esc(a.f2||'Open quizzes lose your streak.')}</span></div>`}
     const mc=a.dismiss?`<button class="x m-cls" data-act="dismiss" aria-label="Dismiss">${ico('chev')}</button>`:'';
     return`<div class="an modal" ${at} ${rl}><i class="m-gh"></i><div class="m-hd"><span class="m-tile"><i class="ia">${TI[T]}</i></span><span class="m-ts"><b>${h}</b><small>${sub}</small></span>${mc}</div><p class="m-in">${m}</p>${th?thi('mi'):''}${body?`<div class="m-cf">${body}</div>`:''}<div class="mb">${a.dismiss?'<button class="nt" data-act="dismiss">Not now</button>':''}${go}</div></div>`}
@@ -1168,13 +1190,15 @@ function sync(){
    $('#dh').textContent=d.layout=='modal'?'Extra lines shown in the pop-up.':''}$('#tb-mm').parentElement.classList.toggle('off',d.layout=='cover'||d.layout=='ticker');
   $('#cnt').textContent=d.msg.length+'/200';$('#rl').innerHTML=ico('eye')+AUD[d.aud];
   $$('[data-o]').forEach(i=>i.checked=!!d[i.dataset.o]);
+  {const fq=$('#fq');if(fq)$$('#fq .fqo').forEach(b=>b.classList.toggle('sel',(b.dataset.fq=='1')==!!d.once))}
   paintDays();
   const n=d.e-d.s+1;
   put($('#rg'),d.s==null?`<div class="rc"><small>From</small><b>When you publish</b></div><div class="rn"><i></i><span>Always on</span><i></i></div><div class="rc"><small>Until</small><b>You turn it off</b></div>`:`<div class="rc"><small>From</small><b>${d.s==0?'Today':fD(dayD(d.s))}</b></div><div class="rn"><i></i><span>${n} day${n>1?'s':''}</span><i></i></div><div class="rc"><small>Until</small><b>${fD(dayD(d.e))}</b></div>`);
   $('#ss').innerHTML=ico('cal')+(anchor!=null?'Tap another day to extend the range.':d.s==null?'Starts when you publish and runs until you turn it off.':'Tap a day, then another, or drag across days.');
   {const al=d.type=='alert';if(al){if(d.layout=='cover'||d.layout=='ticker')d.layout='bar';d.dismiss=true;d.once=false}
    $$('.lt').forEach(b=>{const no=al&&(b.dataset.v=='cover'||b.dataset.v=='ticker');b.disabled=no;b.title=no?'Not available for alerts':'';b.setAttribute('aria-pressed',b.dataset.v==d.layout)});
-   $$('[data-o=dismiss],[data-o=once]').forEach(i=>{i.disabled=al;i.checked=!!d[i.dataset.o];i.closest('.sr').classList.toggle('lock',al)});
+   $$('[data-o=dismiss],[data-o=once]').forEach(i=>{i.disabled=al;i.checked=!!d[i.dataset.o];const sr=i.closest('.sr');if(sr)sr.classList.toggle('lock',al)});
+   {const fq=$('#fq');if(fq)fq.classList.toggle('lock',al)}
    const sb=$$('.ttb')[TY.findIndex(t=>t[0]==d.type)];if(sb){const sc=sb.parentElement;if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=sb.offsetLeft-(sc.clientWidth-sb.offsetWidth)/2}}
   const key=d.layout+d.type+d.pin;if(key!=lastKey&&desk()&&(d.layout=='card'||d.layout=='cover'||d.layout=='modal')&&window.setSplit){const R=$('.right');const tg=d.layout=='modal'?.8:.64;if(+(R.dataset.r||.42)<tg-.02)setSplit(tg,1)}paint(key!=lastKey);lastKey=key;tSync();
 }
@@ -1409,6 +1433,7 @@ $$('.pk').forEach(scrollRow);scrollRow($('#pre'));
 tab('cst','round');tab('bst','solid');tab('flt','all');tab('dev','d');
 if(matchMedia('(prefers-color-scheme:light)').matches)document.documentElement.dataset.theme='light';
 fill();
+$$('#fq .fqo').forEach(b=>b.onclick=()=>{if($('#fq').classList.contains('lock'))return;d.once=b.dataset.fq=='1';sync()});
 (()=>{const sp=$('#split'),R=$('.right'),M=[.42,.72,.24];let k=0,dr=false,lt;
 const set=(r,snap)=>{r=Math.max(.14,Math.min(.86,r));R.classList.toggle('snap',!!snap);R.style.setProperty('--a',r*100+'fr');R.style.setProperty('--b',(1-r)*100+'fr');R.dataset.r=r;clearTimeout(lt);lt=setTimeout(list,snap?600:80)};
 sp.onpointerdown=e=>{dr=true;sp.setPointerCapture(e.pointerId);sp.classList.add('on')};
