@@ -122,11 +122,8 @@ textarea.fld{min-height:100px;resize:none;line-height:1.45}::placeholder{color:v
 .lnk{color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:13px}.lnk:hover{color:var(--ink)}
 .rl{display:flex;gap:10px;align-items:center;margin:12px 0 0 46px;color:var(--mut);font-size:13.5px}
 .chips{display:flex;flex-wrap:nowrap;gap:6px;margin:14px 0;overflow-x:auto;padding-bottom:4px}.chips .chip{flex:none}
-.srw{position:relative}
-.sr-b{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.18);color:var(--mut);place-items:center;padding:0}
-.sr-b:hover{color:var(--ink)}.sr-b svg{width:14px;height:14px}
+
 .sr-l{left:-6px}.sr-r{right:-6px}
-@media(min-width:1000px){.sr-b{display:grid}.sr-b[disabled]{opacity:0;pointer-events:none}}
 @media(min-width:1000px){.chips,.pk{cursor:grab}.chips:active,.pk:active{cursor:grabbing}}
 .chip{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500;color:var(--mut);transition:.25s}
 .chip:hover{border-color:var(--mut)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -173,7 +170,7 @@ body.open .veil{opacity:1;pointer-events:auto}
 .ia::before,.bx::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--t);opacity:0;pointer-events:none}
 .bx::before{inset:-1px;border-radius:11px}
 .ti{width:20px;height:20px;overflow:visible}.ti *{transform-box:fill-box;transform-origin:center}
-.ti .bs{opacity:0;fill:var(--t);stroke:none}
+.ti .bs{opacity:0;fill:var(--ink);stroke:none}
 :is(.fx,.hv:hover,.hv[aria-pressed=true]) .ti .dr{stroke-dasharray:1;animation:dr .8s var(--ease) both}
 :is(.fx,.hv:hover,.hv[aria-pressed=true]) .ti .d2{animation-delay:.5s}
 :is(.fx,.hv:hover,.hv[aria-pressed=true]) .ti .dp{animation:drop .5s .7s var(--ease) both}
@@ -489,7 +486,7 @@ body.open .veil{opacity:1;pointer-events:auto}
 .an.modal{padding:0;overflow:hidden;gap:0;text-align:left;align-items:stretch;border-radius:22px;width:min(380px,100%);background-image:none;box-shadow:0 30px 70px -30px rgba(0,0,0,.55),inset 0 0 0 1px var(--line)}
 .m-gh{display:none;width:38px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 22%,transparent);margin:9px auto 0}
 .m-hd{display:flex;align-items:center;gap:12px;padding:18px 18px 0;position:relative}
-.m-tile{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--ink);flex:none}
+.m-tile{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--ink);flex:none;position:relative}
 .m-tile .ia{display:grid;place-items:center;width:17px;height:17px;color:var(--ink)}.m-tile .ti{width:17px;height:17px}
 .m-ts{display:flex;flex-direction:column;gap:2px;min-width:0}
 .m-ts b{font:600 15px var(--sans)}
@@ -615,8 +612,8 @@ body.open .veil{opacity:1;pointer-events:auto}
 .modal>b{padding:18px 20px 0;font-size:21px;font-weight:600}
 .modal>.mm{padding:8px 20px 0}
 .m-sep{border:0;border-top:1px solid var(--line)!important;margin:20px 0 0}
-.m-tl>i{border-top:2px solid color-mix(in srgb,var(--am) 45%,var(--line))!important}.m-tl>i::before,.m-tl>i::after{background:var(--am)!important}
-.m-seg u:nth-child(-n+3){background:var(--ol)!important}
+.m-tl>i{border-top:2px solid color-mix(in srgb,var(--am) 45%,var(--line))!important}.m-tl>i::before,.m-tl>i::after{background:var(--ink)!important}
+.m-seg u:nth-child(-n+3){background:var(--ink)!important}
 .m-stat b{color:var(--ol)}
 .m-nl li svg{box-shadow:none;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 .m-lk{background:color-mix(in srgb,var(--ac) 8%,var(--sheet));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 22%,var(--line))}
@@ -731,8 +728,8 @@ body{counter-reset:sc}.sc{counter-increment:sc}
 .modal .m-nl li svg{width:14px;height:14px;margin-top:5px;color:var(--ol);background:none!important;box-shadow:none!important;stroke-width:2.4}
 .modal .m-nt{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
 .modal .m-stat b{color:var(--ink)!important;font:600 34px/1 var(--mono);letter-spacing:-.03em}
-.modal .m-seg u{background:var(--line)!important;border-radius:3px}.modal .m-seg u:nth-child(-n+3){background:var(--ol)!important}
-.modal .m-tl{background:var(--soft);border-radius:14px;padding:14px 16px}.modal .m-tl>i{border-top:1.5px solid var(--line)!important}.modal .m-tl>i::before,.modal .m-tl>i::after{background:var(--am)!important}
+.modal .m-seg u{background:var(--line)!important;border-radius:3px}.modal .m-seg u:nth-child(-n+3){background:var(--ink)!important}
+.modal .m-tl{background:var(--soft);border-radius:14px;padding:14px 16px}.modal .m-tl>i{border-top:1.5px solid var(--line)!important}.modal .m-tl>i::before,.modal .m-tl>i::after{background:var(--ink)!important}
 .modal .m-rq{background:none!important;box-shadow:inset 0 0 0 1.5px var(--ink)!important;border-radius:14px;padding:12px 14px}
 .modal .mb{display:flex!important;flex-direction:column-reverse!important;align-items:stretch!important;gap:6px;margin:0!important;padding:20px 24px 24px!important}
 .modal .mb .go{width:100%;min-height:46px!important;justify-content:center;border-radius:12px;font-weight:500}
@@ -758,7 +755,7 @@ body{counter-reset:sc}.sc{counter-increment:sc}
 @keyframes mo-li{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @keyframes mo-seg{from{transform:scaleX(0)}to{transform:none}}
 @keyframes mo-line{from{transform:scaleX(0)}to{transform:none}}
-@keyframes mo-ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ol) 45%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+@keyframes mo-ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 40%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
 @keyframes mo-flash{0%,100%{box-shadow:inset 0 0 0 1.5px var(--ink)}40%{box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 6px color-mix(in srgb,var(--ink) 14%,transparent)}}
 .fx.modal[data-t=info]{animation:mo-info .6s var(--ease) both}
 .fx.modal[data-t=update]{animation:mo-upd .7s var(--ease) both}
@@ -787,7 +784,7 @@ body{counter-reset:sc}.sc{counter-increment:sc}
 /* Info: soft sonar ring + link row with a rule */
 .an.modal[data-t=info] .m-tile{box-shadow:inset 0 0 0 1.5px var(--ac)!important}
 .fx.modal[data-t=info] .m-tile::after{animation:mo-sonar 1.6s .3s ease-out 2}
-@keyframes mo-sonar{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 45%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+@keyframes mo-sonar{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 40%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
 .an.modal[data-t=info] .m-lk{background:none!important;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 2px}
 /* Update: release timeline (hairline rail, dots fill in order) */
 .an.modal[data-t=update] .m-tile{border-radius:12px!important;box-shadow:inset 0 0 0 1.5px var(--ink)!important}
@@ -801,14 +798,14 @@ body{counter-reset:sc}.sc{counter-increment:sc}
 .fx.modal[data-t=update] .m-nl::before{transform-origin:top;animation:mo-vline .7s .3s var(--ease) both}
 @keyframes mo-vline{from{transform:scaleY(0)}to{transform:none}}
 /* Success: drawn check in a ring, big number */
-.an.modal[data-t=success] .m-tile{width:64px;height:64px;box-shadow:inset 0 0 0 1.5px var(--ol)!important}
+.an.modal[data-t=success] .m-tile{box-shadow:none!important}
 .an.modal[data-t=success] .m-tile .ia,.an.modal[data-t=success] .m-tile .ia svg{width:28px;height:28px}
 .fx.modal[data-t=success] .m-tile::after{animation:mo-ring 1.1s .55s ease-out 1}
 .fx.modal[data-t=success] .m-tile svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:mo-draw .7s .35s var(--ease) forwards}
 @keyframes mo-draw{to{stroke-dashoffset:0}}
 .an.modal[data-t=success] .m-stat b{font-size:44px}
 /* Maintenance: clock tile with a turning hand, track with amber ends */
-.an.modal[data-t=maint] .m-tile{border-radius:12px!important;box-shadow:inset 0 0 0 1.5px var(--am)!important}
+.an.modal[data-t=maint] .m-tile{box-shadow:none!important}
 .fx.modal[data-t=maint] .m-tile .ia svg{animation:mo-tick 1.4s .3s var(--ease) both}
 @keyframes mo-tick{from{transform:rotate(-80deg)}to{transform:none}}
 .an.modal[data-t=maint] .m-tl{background:none;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 2px}
@@ -829,7 +826,7 @@ body{counter-reset:sc}.sc{counter-increment:sc}
 .right:has(#fl .modal){--a:70fr;--b:30fr}
 @media(min-width:1000px){.right>.pn{display:flex;flex-direction:column}.right>.pn .cv{flex:1 1 0;min-height:140px}.right>.pn .cv:has(#fl .modal){min-height:140px!important}}
 .tcap .ticn::before,.tcap .ticn::after{content:none!important}
-.modal .m-nl li svg{stroke:var(--ol)!important}
+.modal .m-nl li svg{stroke:var(--ink)!important}
 /* mobile preview stage: same page colour, sheet sits at the bottom */
 .sp:has(.modal){background:var(--bg)!important;border:0}
 .sp .an.modal{width:100%!important;border-radius:26px 26px 0 0!important;border-bottom:0!important;max-height:none;overflow:hidden}
@@ -887,14 +884,13 @@ body.testing{overflow:hidden}
 .tm-stp button:hover{color:var(--ink);background:color-mix(in srgb,var(--mut) 16%,transparent)}
 .tm-stp svg{width:14px;height:14px}.tm-stp .up svg{transform:rotate(180deg)}
 
-/* ===== v12 final: modal = his suspension dialog structure ===== */
+/* ===== v13.1 final: modal = his suspension dialog structure ===== */
 .an.modal{width:min(380px,100%)!important;border-radius:24px!important;padding:0!important;background:var(--sheet)!important;border:1px solid var(--line)!important}
 .an.modal[data-t=alert]{border:1.5px solid var(--ink)!important}
 .modal .m-hd{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px;padding:18px 18px 0!important;margin:0!important;background:none!important;border:0!important;border-bottom:0!important;box-shadow:none!important}
 .modal .m-hd::before{content:none!important}
 .modal .m-tile{width:34px!important;height:34px!important;border-radius:10px!important;display:grid!important;place-items:center;background:var(--soft)!important;box-shadow:none!important;color:var(--ink)!important;flex:none}
-.modal .m-tile::after{content:none!important}
-.modal .m-tile .ia,.modal .m-tile .ia svg,.modal .m-tile .ti{width:17px!important;height:17px!important;color:var(--ink)!important}
+.modal .modal .m-tile .ia,.modal .m-tile .ia svg,.modal .m-tile .ti{width:17px!important;height:17px!important;color:var(--ink)!important}
 .an.modal[data-t=info] .m-tile,.an.modal[data-t=update] .m-tile,.an.modal[data-t=maint] .m-tile{box-shadow:none!important}
 .an.modal[data-t=alert] .m-tile{background:var(--ink)!important;border-radius:10px!important}
 .an.modal[data-t=alert] .m-tile .ia,.an.modal[data-t=alert] .m-tile .ia svg,.an.modal[data-t=alert] .m-tile .ti{color:var(--sheet)!important}
@@ -921,7 +917,6 @@ body.testing{overflow:hidden}
 .modal .mb .nt{width:auto!important;flex:none!important;min-height:0!important;padding:4px!important;border-radius:8px!important;background:none!important;box-shadow:none!important;color:var(--mut)!important;font-size:13.5px;font-weight:500}
 .modal .mb .nt:hover{color:var(--ink)!important;background:none!important}
 .modal .mb:has(.go:only-child){justify-content:flex-end!important}
-.fx.modal .m-tile,.fx.modal .m-nl li,.fx.modal .m-nl li::before,.fx.modal .m-nl::before,.fx.modal .m-seg u,.fx.modal .m-tl>i,.fx.modal .m-rq,.fx.modal .m-tile svg path{animation:none!important}
 .fx.modal[data-t=success] .m-tile svg path{stroke-dashoffset:0}
 @container (max-width:560px){
  .an.modal{width:100%!important;border-radius:26px 26px 0 0!important;border-bottom:0!important}
@@ -929,6 +924,16 @@ body.testing{overflow:hidden}
  .modal .m-hd .m-cls{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
  .modal .mb{padding-bottom:22px!important}
 }
+/* ===== v13: per-type modal normalization — neutral header, neutral tiles, readable alert box ===== */
+.an.modal .m-hd{background:none!important;border:0!important;color:var(--ink)!important}
+.an.modal[data-t=alert] .m-hd{background:none!important;border:0!important;color:var(--ink)!important}
+.an.modal .m-tile{background:var(--soft)!important;color:var(--ink)!important;box-shadow:none!important}
+.an.modal[data-t=alert] .m-tile{background:var(--ink)!important;color:var(--sheet)!important}
+.an.modal[data-t=alert] .m-tile .ti{color:var(--sheet)!important}
+.an.modal[data-t=alert] .m-cf .m-rq b{color:var(--sheet)!important}
+.an.modal[data-t=alert] .m-cf .m-rq span{color:color-mix(in srgb,var(--sheet) 75%,transparent)!important}
+.an.modal[data-t=alert] .m-cf .m-rq{padding:14px 16px!important}
+.an.modal[data-t=alert] .m-cf .m-rq small{color:color-mix(in srgb,var(--sheet) 62%,transparent)!important}
 </style>
 </head>
 <body>
@@ -1393,11 +1398,6 @@ new MutationObserver(fit).observe(f,{childList:true,subtree:true});new ResizeObs
 blobTabs($('#tb-flt'),FLI,440);blobTabs($('#ty'),TYI,430);blobTabs($('#tb-aud'),null,400);blobTabs($('#tb-mm'),MMI,0);blobTabs($('#tb-dev'),null,330);
 /* scroll rows: mouse drag, wheel and arrow keys; visible scroll buttons on desktop */
 function scrollRow(p){if(!p)return;
-  const w=document.createElement('div');w.className='srw';p.parentNode.insertBefore(w,p);w.appendChild(p);
-  const mk=(c,lbl)=>{const b=document.createElement('button');b.type='button';b.className='sr-b '+c;b.setAttribute('aria-label',lbl);b.innerHTML='<svg><use href="#i-'+(c=='sr-l'?'l':'r')+'"/></svg>';b.onclick=()=>p.scrollBy({left:(c=='sr-l'?-1:1)*160,behavior:'smooth'});return b};
-  const L=mk('sr-l','Scroll left'),R=mk('sr-r','Scroll right');w.append(L,R);
-  const updB=()=>{const o=p.scrollWidth>p.clientWidth+4;L.disabled=!o||p.scrollLeft<=0;R.disabled=!o||p.scrollLeft>=p.scrollWidth-p.clientWidth-1};
-  p.addEventListener('scroll',updB,{passive:true});if(window.ResizeObserver)new ResizeObserver(updB).observe(p);setTimeout(updB,50);
   let dn=false,x0=0,s0=0,mv=false;
   p.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'||e.button)return;dn=true;mv=false;x0=e.clientX;s0=p.scrollLeft});
   addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-x0;if(Math.abs(dx)>4)mv=true;if(mv)p.scrollLeft=s0-dx});
