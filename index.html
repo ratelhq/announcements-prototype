@@ -1697,6 +1697,7 @@ document.fonts&&document.fonts.ready.then(()=>{sync();list()});
 
 /* v18 demo harness: preview states via URL params (prototype only) */
 {const qp=new URLSearchParams(location.search);
+if(qp.get('theme')==='dark')document.body.classList.add('dk');
  if(qp.get('theme'))document.documentElement.dataset.theme=qp.get('theme');
  let ch=false;
  if(qp.get('solo')&&!desk()){try{open=true}catch(e){}}
