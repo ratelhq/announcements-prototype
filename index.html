@@ -195,7 +195,7 @@ body.open .veil{opacity:1;pointer-events:auto}
 /* announcement */
 [data-t=info]{--t:var(--ac)}[data-t=update]{--t:var(--ink)}[data-t=success]{--t:var(--ol)}[data-t=maint]{--t:var(--am)}[data-t=alert]{--t:var(--dg)}
 .an{--t:var(--ink);position:relative;display:flex;align-items:center;gap:12px;background:var(--sheet);border:1px solid var(--bc,var(--line));border-radius:14px;padding:12px 12px 12px 14px;overflow:hidden}
-[data-t=maint].an,[data-t=alert].an{--bc:color-mix(in srgb,var(--t) 50%,var(--line))}
+[data-t=maint].an,[data-t=alert].an{--bc:var(--line)}
 .an>*{position:relative;z-index:1}
 /* per-type surface effects: update = shimmer, alert = border pulse, maintenance = hazard strip */
 .an::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0}
@@ -496,7 +496,7 @@ body.open .veil{opacity:1;pointer-events:auto}
 .dk .x.c-corner{background:rgba(255,255,255,.18)}
 .x.c-esc::after,.x.c-dot::after{inset:-9px}
 /* modal sheet */
-.an.modal{padding:0;overflow:hidden;gap:0;text-align:left;align-items:stretch;border-radius:22px;width:min(380px,100%);background-image:none;box-shadow:0 30px 70px -30px rgba(0,0,0,.55),inset 0 0 0 1px var(--line)}
+.an.modal{padding:0;overflow:hidden;gap:0;text-align:left;align-items:stretch;border-radius:22px;width:min(380px,100%);background-image:none;box-shadow:0 30px 70px -30px rgba(0,0,0,.55)}
 .m-gh{display:none;width:38px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 22%,transparent);margin:9px auto 0}
 .m-hd{display:flex;align-items:center;gap:12px;padding:18px 18px 0;position:relative}
 .m-tile{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--ink);flex:none;position:relative}
@@ -554,7 +554,7 @@ body.open .veil{opacity:1;pointer-events:auto}
  .modal .mb{padding-bottom:22px}
 }
 .sp:has(.modal){max-height:56dvh;overflow:auto}
-.sp .an.modal{width:100%;border-radius:22px 22px 0 0;box-shadow:inset 0 0 0 1px var(--line)}.sp .m-gh{display:block}.sp .modal .mi{display:none}
+.sp .an.modal{width:100%;border-radius:22px 22px 0 0;box-shadow:none}.sp .m-gh{display:block}.sp .modal .mi{display:none}
 
 /* ===== v5 ===== */
 /* pickers: no cards, just the controls */
@@ -592,7 +592,7 @@ body.open .veil{opacity:1;pointer-events:auto}
  .an.modal[data-t=update] .m-hd .x,.an.modal[data-t=alert] .m-hd .x{display:none}
 }
 .sp:has(.modal){background:color-mix(in srgb,var(--ink) 8%,var(--bg));padding:18px 12px 12px;max-height:62dvh}
-.sp .an.modal{border-radius:22px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6),inset 0 0 0 1px var(--line)}
+.sp .an.modal{border-radius:22px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
 .sp .an.modal[data-t=update] .m-hd .x,.sp .an.modal[data-t=alert] .m-hd .x{display:none}
 /* mobile broadcasts: one flat card, clear action row */
 @media(max-width:999px){
@@ -605,7 +605,7 @@ body.open .veil{opacity:1;pointer-events:auto}
 }
 
 /* ===== v6: clean modal system (type band, hero image, sheet) ===== */
-.an.modal{padding:0;border-radius:22px;background-image:none!important;box-shadow:0 30px 70px -30px rgba(0,0,0,.55),inset 0 0 0 1px var(--line)}
+.an.modal{padding:0;border-radius:22px;background-image:none!important;box-shadow:0 30px 70px -30px rgba(0,0,0,.55)}
 .an.modal::before,.an.modal::after{content:none!important}
 .m-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;margin:0!important;background:color-mix(in srgb,var(--ink) 5%,var(--sheet));-webkit-mask:none;mask:none;position:relative;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .m-hd::before{content:none!important}
@@ -1058,9 +1058,9 @@ body.testing{overflow:hidden}
 /* --- maintenance: 24h window timeline --- */
 .m-win2{padding:8px 0 0}
 .m-wtr{position:relative;height:66px}
-.m-wtr::before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;border-radius:2px;background:var(--line)}
+.m-wtr::before{content:"";position:absolute;left:0;right:0;top:31px;height:1px;border-radius:1px;background:var(--line)}
 .m-wtk{position:absolute;top:27px;width:1px;height:10px;background:var(--line)}
-.m-wseg{position:absolute;top:29px;height:6px;border-radius:4px;background:var(--ink);transform-origin:left}
+.m-wseg{position:absolute;top:30px;height:3px;border-radius:2px;background:var(--ink);transform-origin:left}
 .fx .m-wseg{animation:wseg .8s .35s var(--ease) both}
 @keyframes wseg{from{transform:scaleX(0)}}
 .m-wp{position:absolute;top:0;transform:translateX(-50%)}
@@ -1129,14 +1129,14 @@ body.testing{overflow:hidden}
 .an.dk.modal .m-win2{background:none;box-shadow:none}
 .an.dk.modal .m-wp small{color:rgba(255,255,255,.66)}
 .an.dk.modal .m-wt b{color:#fff}
-.an.dk.modal .m-wtr::before{background:rgba(255,255,255,.28)}
+.an.dk.modal .m-wtr::before{background:rgba(255,255,255,.34)}
 .an.dk.modal .m-wmt{color:rgba(255,255,255,.7)}
 .an.dk.modal .m-wmt b{color:#fff}
 .an.dk.modal .m-cls:not(.c-round):not(.c-squircle):not(.c-corner):not(.c-dot){background:none;box-shadow:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .an.dk.modal .nt{color:rgba(255,255,255,.75)}
 .an.dk.modal .nt:hover{color:#fff}
 .an.dk.modal .mb{border-top-color:rgba(255,255,255,.16)}
-.b-win{display:inline;margin-left:8px;white-space:nowrap;font:500 12px var(--mono);color:var(--mut);letter-spacing:-.01em}
+.b-win{flex:none;white-space:nowrap;font:500 12px var(--mono);color:var(--mut);letter-spacing:-.01em}
 .an.dk.bar .b-win{color:rgba(255,255,255,.75)}
 .rl3{display:none}
 .gol{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;flex:none;color:var(--ink);font:600 13px var(--sans);text-decoration:none;padding:9px 2px}
@@ -1200,8 +1200,25 @@ body.testing{overflow:hidden}
 .an.modal[data-t=alert] .m-tile .ia,.an.modal[data-t=alert] .m-tile .ia svg,.an.modal[data-t=alert] .m-tile .ti{color:var(--ink)!important}
 .an.modal:has(>.m-ms) .m-hd{position:static!important}
 /* v23: clean separated modal header (wins over v9/v22 flat-header resets) */
-.an.modal[data-t] .m-hd{background:color-mix(in srgb,var(--ink) 5%,var(--sheet))!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;padding-bottom:14px!important}
-.an.modal[data-t].dk .m-hd{background:rgba(255,255,255,.05)!important;border-bottom-color:rgba(255,255,255,.14)!important}
+.an.modal[data-t] .m-hd{background:none!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,transparent)!important;padding-bottom:14px!important}
+.an.modal[data-t].dk .m-hd{background:none!important;border-bottom-color:rgba(255,255,255,.13)!important}
+.an.modal{border:0!important}
+/* v24a: alert header contents re-inked after band removal (old rules painted them for an ink band that no longer exists) */
+.an.modal[data-t=alert] .m-ey{color:var(--t)!important}
+.an.modal[data-t=alert] .m-tile{background:var(--sheet)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 38%,var(--line))!important;color:var(--t)!important}
+/* v24: banner single clean row (desktop) + clean stack (phone) */
+.an.bar .tx{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:0}
+.an.bar .tx b{display:inline;font-weight:600;margin-right:7px}
+.an.bar .tx .bm{display:inline;overflow:visible;text-overflow:clip}
+@container (max-width:560px){
+.an.bar{row-gap:7px}
+.an.bar .tk3{border-right:0!important;padding-right:0!important}
+.an.bar .tx{flex:1 1 100%;order:3;white-space:normal;display:block;padding-right:0}
+.an.bar .tx b{display:block;margin-right:0}
+.an.bar .tx .bm{display:block;white-space:normal}
+.an.bar .b-win{order:4;flex:1 1 100%}
+.an.bar .gol{order:5}
+}
 </style>
 </head>
 <body>
@@ -1391,7 +1408,7 @@ function an(a){
   if(L=='card')return`<div class="an card${dk}" ${at} ${rl}>${bgi}<div class="ch">${k}${x}</div><b>${h}</b><span class="mm">${m}</span>${th?thi('ci'):''}${go?`<div class="cr">${go}</div>`:''}</div>`;
   if(L=='cover')return`<div class="an cover${a.img?' dk':' noimg'}" ${at} ${rl}>${bgi}<div class="bd">${k}<b>${h}</b><span class="mm">${m}</span>${go}</div>${x}</div>`;
   if(L=='ticker'){const c=`<span><b>${h}</b>&nbsp; ${m}</span>`;return`<div class="an tick" ${at} ${rl}>${k}<div class="mq"><div class="mt">${c+c+c+c}</div></div>${go}${x}</div>`}
-  return`<div class="an bar${dk}" ${at} ${rl}>${bgi}<span class="tk3">${TI[a.type]}<small>${t[1]}</small></span><div class="tx"><b>${h}</b><span>${m}${a.type=='maint'?` <span class="b-win">${esc(a.f1||'Sat 02:00')} &rarr; ${esc(a.f2||'Sat 03:00')}</span>`:''}</span></div>${a.link?`<a class="gol" href="${esc(a.link)}" target="_blank" rel="noopener"><span>${esc(a.cta||'Learn more')}</span>${ico('arr')}</a>`:''}${x}</div>`;
+  return`<div class="an bar${dk}" ${at} ${rl}>${bgi}<span class="tk3">${TI[a.type]}<small>${t[1]}</small></span><div class="tx"><b>${h}</b><span class="bm">${m}</span></div>${a.type=='maint'?`<span class="b-win">${esc(a.f1||'Sat 02:00')} &rarr; ${esc(a.f2||'Sat 03:00')}</span>`:''}${a.link?`<a class="gol" href="${esc(a.link)}" target="_blank" rel="noopener"><span>${esc(a.cta||'Learn more')}</span>${ico('arr')}</a>`:''}${x}</div>`;
 }
 function put(el,h,anim){if(el.dataset.h!==h||anim){el.innerHTML=h;el.dataset.h=h;if(anim&&el.firstElementChild)el.firstElementChild.classList.add('fx')}}
 function paint(anim){
