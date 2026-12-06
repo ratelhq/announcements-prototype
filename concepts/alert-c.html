@@ -1,0 +1,71 @@
+<!doctype html><html lang="utf-8"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alert concept C — Notice</title>
+<style>
+:root{--sheet:#fcfcfa;--ink:#141417;--mut:#6f6f78;--line:#e6e6e5;--rose:#b6447c;--bg:rgba(18,18,23,.46)}
+html[data-theme=dark]{--sheet:#1f1f1f;--ink:#f2f2f4;--mut:#9a9aa3;--line:rgba(255,255,255,.12);--rose:#F0A4CC;--bg:rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:var(--bg);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);padding:20px}
+.m{position:relative;width:min(392px,100%);background:var(--sheet);border-radius:14px;box-shadow:0 24px 60px -18px rgba(0,0,0,.4);animation:in .5s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1.5px dashed var(--line)}
+.top small{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--mut)}
+.dis{border:0;background:none;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--mut);cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:7px}
+.dis:hover{color:var(--ink);border-color:var(--mut)}
+.body{padding:20px 22px 6px;position:relative}
+.stamp{position:absolute;top:16px;right:20px;transform:rotate(-4deg);pointer-events:none;opacity:.92}
+.stamp svg{width:116px;height:26px;display:block}
+.stamp path{fill:none;stroke:var(--rose);stroke-width:1.4;stroke-linecap:round}
+.stamp text{font:700 9.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;fill:var(--rose)}
+body.nostamp .stamp{display:none}
+h1{font-size:20px;letter-spacing:-.02em;margin:2px 0 7px;max-width:220px}
+.msg{color:var(--mut);font-size:14px;margin-bottom:16px;max-width:300px}
+table{width:100%;border-collapse:collapse;margin-bottom:8px}
+td{padding:9px 0;border-top:1.5px dashed var(--line);font-size:13.5px;vertical-align:top}
+td.l{width:88px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);padding-top:12px}
+td b{font-weight:600}
+.stub{position:relative;border-top:1.5px dashed var(--line);padding:16px 20px 18px}
+.stub::before,.stub::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.stub::before{left:-10px}.stub::after{right:-10px}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ink);color:var(--sheet);text-decoration:none;font:600 14.5px inherit;padding:13px;border-radius:12px;margin-bottom:8px}
+.go svg{width:14px;height:14px}
+.nt{display:block;margin:0 auto;border:0;background:none;color:var(--mut);font:500 13px inherit;cursor:pointer;padding:4px}
+.nt:hover{color:var(--ink)}
+@media (max-width:560px){
+body{padding:0;place-items:end center;align-items:end}
+
+.m::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.4}
+.m{border-radius:20px 20px 0 0;width:100%;animation:inm .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes inm{from{opacity:1;transform:translateY(60px)}}
+}
+.tgl{position:fixed;top:16px;right:16px;display:flex;align-items:center;gap:8px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--mut);cursor:pointer;user-select:none}
+.tgl .sw{width:34px;height:19px;border-radius:10px;border:1.5px solid var(--mut);position:relative;transition:border-color .2s}
+.tgl .sw::after{content:"";position:absolute;top:2.5px;left:3px;width:11px;height:11px;border-radius:50%;background:var(--mut);transition:all .2s}
+.tgl.on{color:var(--rose)}
+.tgl.on .sw{border-color:var(--rose)}
+.tgl.on .sw::after{left:17px;background:var(--rose)}
+html.still *,html.still *::before,html.still *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+</style></head><body>
+<span class="tgl on" id="stampl">STAMP <span class="sw"></span></span>
+<div class="m" role="alertdialog" aria-label="Alert">
+  <div class="top"><small>NOTICE — QUIZZES</small><button class="dis">DISMISS</button></div>
+  <div class="body">
+    <span class="stamp"><svg viewBox="0 0 116 26" aria-hidden="true"><path d="M6.5 3.2 C 38 2.2, 78 2.4, 109.5 3.4 C 111.6 9, 111.4 16, 109.6 22.6 C 78 23.8, 38 23.6, 6.4 22.8 C 4.4 16.5, 4.6 9.5, 6.5 3.2 Z"/><text x="58" y="16.4" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs">ACTION REQUIRED</text></svg></span>
+    <h1>New exam available</h1>
+    <p class="msg">The Web Semantique exam has been added to the quizzes. It is now ready for you to take.</p>
+    <table>
+      <tr><td class="l">DEADLINE</td><td><b>Before midnight</b></td></tr>
+      <tr><td class="l">AT STAKE</td><td><b>Open quizzes lose your streak.</b></td></tr>
+      <tr><td class="l">SOURCE</td><td>Web Semantique — added today</td></tr>
+    </table>
+  </div>
+  <div class="stub">
+    <a class="go" href="#">Take the exam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14.5M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+    <button class="nt">Not now</button>
+  </div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);if(q.get('theme')=='dark')document.documentElement.dataset.theme='dark';if(q.get('anim')=='off')document.documentElement.classList.add('still');
+if(q.get('stamp')=='off'){document.body.classList.add('nostamp');document.getElementById('stampl').classList.remove('on')}
+document.getElementById('stampl').onclick=()=>{document.body.classList.toggle('nostamp');document.getElementById('stampl').classList.toggle('on')};
+document.querySelector('.dis').onclick=document.querySelector('.nt').onclick=()=>{document.querySelector('.m').style.display='none'};
+</script></body></html>

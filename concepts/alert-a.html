@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alert concept A — Breach</title>
+<style>
+:root{--sheet:#fcfcfa;--ink:#141417;--mut:#6f6f78;--line:#e6e6e5;--rose:#b6447c;--bg:rgba(18,18,23,.46);--soft:#f3f3ef}
+html[data-theme=dark]{--sheet:#1f1f1f;--ink:#f2f2f4;--mut:#9a9aa3;--line:rgba(255,255,255,.12);--rose:#F0A4CC;--bg:rgba(0,0,0,.6);--soft:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:var(--bg);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);padding:20px}
+.m{position:relative;width:min(392px,100%);background:var(--sheet);border-radius:16px;padding:34px 26px 20px;box-shadow:0 24px 60px -18px rgba(0,0,0,.4);overflow:hidden;animation:in .5s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.tear{position:absolute;top:0;left:0;width:100%;height:14px;display:block}
+.tear path{fill:none;stroke:var(--rose);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.12}}
+.pulse{animation:pulse .55s .5s ease-in-out 3}
+.x{position:absolute;top:16px;right:16px;width:28px;height:28px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:8px}
+.x:hover{color:var(--ink)}
+.x svg{width:13px;height:13px}
+.kick{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.kick svg{width:21px;height:21px;color:var(--ink)}
+.kick b{font:700 11px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.22em;color:var(--rose)}
+h1{font-size:21px;letter-spacing:-.02em;margin-bottom:7px}
+.msg{color:var(--mut);font-size:14.5px;margin-bottom:22px}
+.drain{background:var(--soft);border-radius:14px;padding:14px 16px 12px;margin-bottom:20px}
+.drain small{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--mut);margin-bottom:9px}
+.tl{position:relative;height:26px;margin-bottom:8px}
+.tl svg{width:100%;height:100%;display:block}
+.cap{display:flex;justify-content:space-between;align-items:baseline}
+.cap b{font:600 14px ui-monospace,Menlo,monospace;letter-spacing:-.01em}
+.cap span{font-size:12.5px;color:var(--mut);text-align:right;max-width:55%}
+.bt{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.nt{border:0;background:none;color:var(--mut);font:500 14px inherit;cursor:pointer;padding:8px 4px}
+.nt:hover{color:var(--ink)}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--sheet);text-decoration:none;font:600 14px inherit;padding:10px 18px;border-radius:999px}
+.go svg{width:14px;height:14px}
+@media (max-width:560px){
+body{padding:0;place-items:end center;align-items:end}
+.x{display:none}
+.m::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.4}
+.m{border-radius:20px 20px 0 0;width:100%;animation:inm .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes inm{from{opacity:1;transform:translateY(60px)}}
+}
+html.still *,html.still *::before,html.still *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+</style></head><body>
+<div class="m" role="alertdialog" aria-label="Alert">
+  <svg class="tear" viewBox="0 0 392 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 18 4, 30 12, 46 8 S 74 3, 92 9 S 124 12, 142 7 S 176 3, 196 9 S 232 12, 252 6 S 288 3, 308 9 S 344 12, 362 7 S 384 5, 390 8"/></svg>
+  <button class="x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5.5 5.8 18.2 18.5M18.5 5.5 5.8 18.2"/></svg></button>
+  <div class="kick">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.8 4.2c.4-.7 1.3-.6 1.6.1l7 13.2c.4.7-.1 1.6-1 1.6H5.4c-.9 0-1.4-.9-1-1.6l6.6-13.3z"/><path class="pulse" d="M12 9.4v4.4"/><circle class="pulse" cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>
+    <b>ALERT</b>
+  </div>
+  <h1>New exam available</h1>
+  <p class="msg">The Web Semantique exam has been added to the quizzes. It is now ready for you to take.</p>
+  <div class="drain">
+    <small>ACTION NEEDED</small>
+    <div class="tl"><svg viewBox="0 0 340 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 13 H338" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M2 13 H120" stroke="var(--rose)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M120 7v12M200 7v12M280 7v12" stroke="var(--mut)" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+      <path d="M338 13l-7-4.5M338 13l-7 4.5" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <circle cx="2" cy="13" r="3" fill="none" stroke="var(--rose)" stroke-width="1.8"/>
+    </svg></div>
+    <div class="cap"><b>Before midnight</b><span>Open quizzes lose your streak.</span></div>
+  </div>
+  <div class="bt"><button class="nt">Not now</button><a class="go" href="#">Take the exam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14.5M13.5 6.5 19 12l-5.5 5.5"/></svg></a></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);if(q.get('theme')=='dark')document.documentElement.dataset.theme='dark';if(q.get('anim')=='off')document.documentElement.classList.add('still');
+document.querySelector('.x').onclick=document.querySelector('.nt').onclick=()=>{document.querySelector('.m').style.display='none'};
+</script></body></html>

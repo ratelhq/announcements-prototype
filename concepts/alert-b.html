@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alert concept B — Signal</title>
+<style>
+:root{--sheet:#fcfcfa;--ink:#141417;--mut:#6f6f78;--line:#e6e6e5;--rose:#b6447c;--bg:rgba(18,18,23,.46)}
+html[data-theme=dark]{--sheet:#1f1f1f;--ink:#f2f2f4;--mut:#9a9aa3;--line:rgba(255,255,255,.12);--rose:#F0A4CC;--bg:rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:var(--bg);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);padding:28px 20px}
+.wrap{position:relative;width:min(392px,100%)}
+.x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--mut);cursor:pointer;display:grid;place-items:center;z-index:2}
+.x:hover{color:var(--ink);border-color:var(--mut)}
+.x svg{width:13px;height:13px}
+.m{background:var(--sheet);border-radius:20px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px -18px rgba(0,0,0,.4);animation:in .5s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.sig{width:150px;height:120px;margin:0 auto 6px;display:block}
+.sig .ring{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:5 7;transform-origin:75px 62px;opacity:1;animation:pulse 2.6s ease-out 2}
+.sig .ring.r2{animation-delay:.85s}
+.sig .ring.r3{stroke:var(--rose);animation-delay:1.7s}
+@keyframes pulse{0%{transform:scale(.6);opacity:0}35%{opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+.sig .tri{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sig .beam{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.12}}
+.sig .pulse{animation:pulse .55s .5s ease-in-out 3}
+.kick{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.24em;color:var(--rose);margin-bottom:8px}
+h1{font-size:21px;letter-spacing:-.02em;margin-bottom:7px}
+.msg{color:var(--mut);font-size:14.5px;max-width:300px;margin:0 auto 20px}
+.rows{border-top:1px solid var(--line);margin-bottom:20px}
+.rows p{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:left}
+.rows small{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--mut);padding-top:2px}
+.rows b{font-weight:600;text-align:right}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ink);color:var(--sheet);text-decoration:none;font:600 14.5px inherit;padding:13px;border-radius:14px;margin-bottom:10px}
+.go svg{width:14px;height:14px}
+.nt{border:0;background:none;color:var(--mut);font:500 13.5px inherit;cursor:pointer;padding:6px}
+.nt:hover{color:var(--ink)}
+@media (max-width:560px){
+body{padding:0;align-items:end}
+.wrap{width:100%}
+.x{display:none}
+.m{border-radius:20px 20px 0 0;animation:inm .45s cubic-bezier(.2,.9,.25,1) both;position:relative;padding-top:34px}
+.m::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:var(--mut);opacity:.4}
+@keyframes inm{from{opacity:1;transform:translateY(60px)}}
+}
+html.still *,html.still *::before,html.still *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+</style></head><body>
+<div class="wrap">
+  <button class="x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5.5 5.8 18.2 18.5M18.5 5.5 5.8 18.2"/></svg></button>
+  <div class="m" role="alertdialog" aria-label="Alert">
+    <svg class="sig" viewBox="0 0 150 120" aria-hidden="true">
+      <circle class="ring r1" cx="75" cy="62" r="34"/><circle class="ring r2" cx="75" cy="62" r="46"/><circle class="ring r3" cx="75" cy="62" r="58"/>
+      <path class="tri" d="M74.2 42c.5-.8 1.6-.7 2 .1l9.5 18c.5.9-.1 2-1.2 2H65.5c-1.1 0-1.7-1.1-1.2-2l9.9-18.1z"/>
+      <path class="beam pulse" d="M75 50.5v6"/><circle class="pulse" cx="75" cy="59.6" r="1.1" fill="var(--ink)"/>
+    </svg>
+    <p class="kick">ALERT</p>
+    <h1>New exam available</h1>
+    <p class="msg">The Web Semantique exam has been added to the quizzes. It is now ready for you to take.</p>
+    <div class="rows">
+      <p><small>DEADLINE</small><b>Before midnight</b></p>
+      <p><small>AT STAKE</small><b>Open quizzes lose your streak.</b></p>
+    </div>
+    <a class="go" href="#">Take the exam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14.5M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+    <button class="nt">Not now</button>
+  </div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);if(q.get('theme')=='dark')document.documentElement.dataset.theme='dark';if(q.get('anim')=='off')document.documentElement.classList.add('still');
+document.querySelector('.x').onclick=document.querySelector('.nt').onclick=()=>{document.querySelector('.wrap').style.display='none'};
+</script></body></html>
